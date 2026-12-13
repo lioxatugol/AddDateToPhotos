@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AddDateToPhotos — UI Preview</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --primary: #5B4FC0;
+  --on-primary: #FFFFFF;
+  --primary-container: #E5DEFF;
+  --on-primary-container: #1B0E66;
+  --secondary-container: #E8E0F5;
+  --on-secondary-container: #2A1E5C;
+  --bg: #F7F4FC;
+  --surface: #FDFBFF;
+  --surface-variant: #E7E0EC;
+  --on-surface: #1C1B1F;
+  --on-surface-variant: #49454F;
+  --outline: #79747E;
+  --outline-variant: #CAC4D0;
+  --success: #1E8E3E;
+  --warning: #B26A00;
+  --error: #B3261E;
+}
+[data-theme="dark"] {
+  --primary: #C7BFFF;
+  --on-primary: #2D2170;
+  --primary-container: #43379A;
+  --on-primary-container: #E5DEFF;
+  --secondary-container: #4A4458;
+  --on-secondary-container: #E8DEF8;
+  --bg: #121016;
+  --surface: #1C1B20;
+  --surface-variant: #49454F;
+  --on-surface: #E6E1E5;
+  --on-surface-variant: #CAC4D0;
+  --outline: #938F99;
+  --outline-variant: #49454F;
+  --success: #7ED99A;
+  --warning: #FFB95C;
+  --error: #F2B8B5;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--on-surface);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px;
+  gap: 16px;
+  transition: background .25s, color .25s;
+}
+
+.toolbar { display: flex; gap: 10px; }
+.toolbar button {
+  font: 500 13px/1 inherit;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--outline-variant);
+  background: var(--surface);
+  color: var(--on-surface);
+  cursor: pointer;
+}
+.toolbar button:hover { border-color: var(--primary); color: var(--primary); }
+
+.phone {
+  width: 380px;
+  height: 760px;
+  background: var(--bg);
+  border: 1px solid var(--outline-variant);
+  border-radius: 28px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: background .25s;
+}
+.status-bar {
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--on-surface);
+}
+.content {
+  flex: 1;
+  padding: 18px 20px 24px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.header { display: flex; align-items: center; gap: 14px; }
+.logo {
+  width: 48px; height: 48px;
+  border-radius: 16px;
+  background: var(--primary-container);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.logo svg { width: 26px; height: 26px; fill: var(--on-primary-container); }
+.header h1 { font-size: 22px; font-weight: 700; }
+.header p { font-size: 13px; color: var(--on-surface-variant); margin-top: 2px; }
+.header > div:nth-child(2) { flex: 1; min-width: 0; }
+.icon-btn {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.icon-btn:hover { background: var(--surface-variant); }
+.icon-btn svg { width: 24px; height: 24px; fill: var(--on-surface-variant); }
+
+/* Mode toggle */
+.toggle-group {
+  display: flex;
+  margin-top: 24px;
+  border: 1px solid var(--outline);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.toggle-group button {
+  flex: 1;
+  height: 52px;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  font: 500 15px/1 inherit;
+  background: transparent;
+  color: var(--on-surface);
+  border: none;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.toggle-group button + button { border-left: 1px solid var(--outline); }
+.toggle-group button svg { width: 18px; height: 18px; fill: currentColor; }
+.toggle-group button.active {
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+}
+
+/* Cards */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--outline-variant);
+  border-radius: 20px;
+  margin-top: 12px;
+  transition: background .25s;
+}
+.card.folder { margin-top: 20px; cursor: pointer; }
+.card.folder:hover { border-color: var(--primary); }
+.card-row {
+  display: flex; align-items: center; gap: 14px;
+  padding: 16px;
+}
+.card-row > svg.icon { width: 24px; height: 24px; fill: var(--primary); flex-shrink: 0; }
+.card-row .texts { flex: 1; min-width: 0; }
+.label { font-size: 12px; color: var(--on-surface-variant); }
+.value {
+  font-size: 15px; font-weight: 700; margin-top: 2px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.chevron { width: 24px; height: 24px; fill: var(--on-surface-variant); flex-shrink: 0; }
+
+.card-body { padding: 16px; }
+.card-body .head { display: flex; align-items: center; gap: 14px; }
+.card-body .head svg { width: 24px; height: 24px; fill: var(--primary); }
+
+.dropdown {
+  margin-top: 10px;
+  border: 1px solid var(--outline);
+  border-radius: 8px;
+  padding: 14px 14px;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 15px;
+  cursor: pointer;
+  position: relative;
+}
+.dropdown svg { width: 20px; height: 20px; fill: var(--on-surface-variant); }
+.dropdown .menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 4px); left: 0; right: 0;
+  background: var(--surface);
+  border: 1px solid var(--outline-variant);
+  border-radius: 12px;
+  z-index: 5;
+  max-height: 220px;
+  overflow-y: auto;
+  box-shadow: 0 4px 16px rgba(0,0,0,.12);
+}
+.dropdown.open .menu { display: block; }
+.dropdown .menu div { padding: 11px 14px; font-size: 14px; cursor: pointer; }
+.dropdown .menu div:hover { background: var(--surface-variant); }
+.preview {
+  margin-top: 8px;
+  font: 12px/1.4 'Consolas', 'Courier New', monospace;
+  color: var(--on-surface-variant);
+}
+
+/* Status */
+.status-icon { width: 28px !important; height: 28px !important; }
+.status-title { font-size: 16px; font-weight: 700; }
+.status-hint { font-size: 13px; color: var(--on-surface-variant); margin-top: 2px; }
+.progress { height: 3px; background: var(--surface-variant); overflow: hidden; display: none; }
+.progress.on { display: block; }
+.progress::after {
+  content: '';
+  display: block; height: 100%; width: 40%;
+  background: var(--primary);
+  animation: slide 1.2s infinite ease-in-out;
+}
+@keyframes slide { 0% { transform: translateX(-100%);} 100% { transform: translateX(350%);} }
+
+.spacer { flex: 1; min-height: 24px; }
+
+/* Buttons */
+.btn {
+  height: 56px;
+  border-radius: 16px;
+  border: none;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  font: 500 16px/1 inherit;
+  cursor: pointer;
+  background: var(--primary);
+  color: var(--on-primary);
+  transition: filter .15s;
+}
+.btn:hover { filter: brightness(1.08); }
+.btn svg { width: 20px; height: 20px; fill: currentColor; }
+.btn.tonal {
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+  margin-top: 12px;
+}
+.hidden { display: none !important; }
+
+.caption { font-size: 12px; color: var(--on-surface-variant); text-align: center; }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button id="themeBtn">Тёмная тема</button>
+</div>
+
+<div class="phone">
+  <div class="status-bar"><span>9:41</span><span>▲ ● ■</span></div>
+  <div class="content">
+
+    <div class="header">
+      <div class="logo">
+        <svg viewBox="0 0 24 24"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM9 2 7.17 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3.17L15 2H9zm3 15a5 5 0 1 1 0-10 5 5 0 0 1 0 10z"/></svg>
+      </div>
+      <div>
+        <h1>AddDateToPhotos</h1>
+        <p>Дата съёмки из EXIF — в имени файла</p>
+      </div>
+      <button class="icon-btn" id="headerThemeBtn" title="Тема оформления">
+        <svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2m0 2a8 8 0 0 1 8 8 8 8 0 0 1-8 8V4z"/></svg>
+      </button>
+    </div>
+
+    <div class="toggle-group">
+      <button id="btnManual" class="active">
+        <svg viewBox="0 0 24 24"><path d="M9 11.24V7.5a2.5 2.5 0 0 1 5 0v3.74c1.21-.81 2-2.18 2-3.74a4.5 4.5 0 0 0-9 0c0 1.56.79 2.93 2 3.74zm9.84 4.63-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6a1 1 0 0 0-2 0v8.61l-4.34-.93c-.24-.05-.5.02-.68.2-.28.28-.28.73 0 1.01l4.6 4.6c.37.38.89.6 1.42.6h6.34c.98 0 1.81-.7 1.97-1.67l.53-3.18a1.5 1.5 0 0 0-.86-1.62z"/></svg>
+        Вручную
+      </button>
+      <button id="btnAuto">
+        <svg viewBox="0 0 24 24"><path d="M12 6v3l4-4-4-4v3a8 8 0 0 0-8 8c0 1.57.46 3.03 1.24 4.26L6.7 14.8A5.9 5.9 0 0 1 6 12a6 6 0 0 1 6-6zm6.76 1.74L17.3 9.2c.44.84.7 1.79.7 2.8a6 6 0 0 1-6 6v-3l-4 4 4 4v-3a8 8 0 0 0 8-8c0-1.57-.46-3.03-1.24-4.26z"/></svg>
+        Авто
+      </button>
+    </div>
+
+    <div class="card folder">
+      <div class="card-row">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2z"/></svg>
+        <div class="texts">
+          <div class="label">Папка с фото</div>
+          <div class="value" id="folderValue">DCIM/Camera</div>
+        </div>
+        <svg class="chevron" viewBox="0 0 24 24"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <div class="head">
+          <svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V10h14v10zM5 8V6h14v2H5z"/></svg>
+          <span class="label">Формат даты</span>
+        </div>
+        <div class="dropdown" id="dropdown">
+          <span id="formatValue">yyyyMMdd_HHmmss</span>
+          <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+          <div class="menu" id="formatMenu"></div>
+        </div>
+        <div class="preview" id="formatPreview">Пример: DSC_20261213_154512.jpg</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-row">
+        <svg class="icon status-icon" id="statusIcon" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+        <div class="texts">
+          <div class="status-title" id="statusTitle">Готов к работе</div>
+          <div class="status-hint" id="statusHint">Нажми «Переименовать сейчас» для разового переименования</div>
+        </div>
+      </div>
+      <div class="progress" id="progress"></div>
+    </div>
+
+    <div class="spacer"></div>
+
+    <button class="btn" id="btnRename">
+      <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      Переименовать сейчас
+    </button>
+    <button class="btn hidden" id="btnAutoStart">
+      <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      Запустить автосервис
+    </button>
+    <button class="btn tonal hidden" id="btnAutoStop">
+      <svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>
+      Остановить автосервис
+    </button>
+
+  </div>
+</div>
+
+<div class="caption">Интерактивный макет нового интерфейса · Material 3 · светлая и тёмная темы</div>
+
+<script>
+const formats = [
+  ['yyyyMMdd_HHmmss', '20261213_154512'],
+  ['yyyy-MM-dd_HH-mm-ss', '2026-12-13_15-45-12'],
+  ['ddMMyyyy_HHmmss', '13122026_154512'],
+  ['dd-MM-yyyy_HH-mm-ss', '13-12-2026_15-45-12'],
+  ['MMddyyyy_HHmmss', '12132026_154512'],
+  ['MM-dd-yyyy_HH-mm-ss', '12-13-2026_15-45-12'],
+  ['yyyyMMdd', '20261213'],
+  ['ddMMyyyy', '13122026'],
+  ['MMddyyyy', '12132026'],
+  ['yyyy-MM-dd', '2026-12-13'],
+  ['dd.MM.yyyy', '13.12.2026'],
+];
+
+const $ = id => document.getElementById(id);
+const menu = $('formatMenu');
+formats.forEach(([name, sample]) => {
+  const item = document.createElement('div');
+  item.textContent = name;
+  item.onclick = e => {
+    e.stopPropagation();
+    $('formatValue').textContent = name;
+    $('formatPreview').textContent = 'Пример: DSC_' + sample + '.jpg';
+    $('dropdown').classList.remove('open');
+  };
+  menu.appendChild(item);
+});
+$('dropdown').onclick = () => $('dropdown').classList.toggle('open');
+document.addEventListener('click', e => {
+  if (!$('dropdown').contains(e.target)) $('dropdown').classList.remove('open');
+});
+
+// Theme
+function applyTheme(dark) {
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  $('themeBtn').textContent = dark ? 'Светлая тема' : 'Тёмная тема';
+}
+$('themeBtn').onclick = () => {
+  applyTheme(document.documentElement.getAttribute('data-theme') !== 'dark');
+};
+$('headerThemeBtn').onclick = () => {
+  applyTheme(document.documentElement.getAttribute('data-theme') !== 'dark');
+};
+
+// Mode switching
+let auto = false, autoRunning = false;
+function render() {
+  $('btnManual').classList.toggle('active', !auto);
+  $('btnAuto').classList.toggle('active', auto);
+  $('btnRename').classList.toggle('hidden', auto);
+  $('btnAutoStart').classList.toggle('hidden', !auto || autoRunning);
+  $('btnAutoStop').classList.toggle('hidden', !auto || !autoRunning);
+  if (!auto) setStatus('info', 'Готов к работе', 'Нажми «Переименовать сейчас» для разового переименования');
+  else if (autoRunning) setStatus('success', 'Авто-режим активен', 'Проверка каждые 15 минут · задержка 8 секунд после съёмки');
+  else setStatus('info', 'Авто-режим остановлен', 'Нажми «Запустить автосервис», чтобы включить фоновую проверку');
+}
+const icons = {
+  info: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z',
+  success: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z',
+};
+const colors = { info: 'var(--primary)', success: 'var(--success)' };
+function setStatus(kind, title, hint) {
+  $('statusIcon').innerHTML = '<path d="' + icons[kind] + '"/>';
+  $('statusIcon').style.fill = colors[kind];
+  $('statusTitle').textContent = title;
+  $('statusHint').textContent = hint;
+}
+$('btnManual').onclick = () => { auto = false; render(); };
+$('btnAuto').onclick = () => { auto = true; render(); };
+$('btnAutoStart').onclick = () => { autoRunning = true; render(); };
+$('btnAutoStop').onclick = () => { autoRunning = false; render(); };
+
+// Manual rename demo
+$('btnRename').onclick = () => {
+  $('progress').classList.add('on');
+  setStatus('info', 'Переименование…', 'Читаем EXIF и добавляем дату к именам файлов');
+  $('btnRename').disabled = true;
+  setTimeout(() => {
+    $('progress').classList.remove('on');
+    setStatus('success', 'Найдено: 24 · Переименовано: 24', 'Пропущено (дата уже есть): 0 · Без EXIF: 0 · Ошибок: 0');
+    $('btnRename').disabled = false;
+  }, 2000);
+};
+render();
+</script>
+</body>
+</html>

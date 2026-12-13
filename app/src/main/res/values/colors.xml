@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand: violet / indigo -->
+    <color name="brand_primary">#FF5B4FC0</color>
+    <color name="brand_on_primary">#FFFFFFFF</color>
+    <color name="brand_primary_container">#FFE5DEFF</color>
+    <color name="brand_on_primary_container">#FF1B0E66</color>
+
+    <color name="brand_secondary_container">#FFE8E0F5</color>
+    <color name="brand_on_secondary_container">#FF2A1E5C</color>
+
+    <!-- Surfaces (light) -->
+    <color name="bg_main">#FFF7F4FC</color>
+    <color name="surface">#FFFDFBFF</color>
+    <color name="surface_variant">#FFE7E0EC</color>
+    <color name="on_surface">#FF1C1B1F</color>
+    <color name="on_surface_variant">#FF49454F</color>
+    <color name="outline">#FF79747E</color>
+    <color name="outline_variant">#FFCAC4D0</color>
+
+    <!-- Status -->
+    <color name="status_success">#FF1E8E3E</color>
+    <color name="status_warning">#FFB26A00</color>
+    <color name="status_error">#FFB3261E</color>
+    <color name="error_container">#FFF9DEDC</color>
+    <color name="on_error_container">#FF410E0B</color>
+</resources>

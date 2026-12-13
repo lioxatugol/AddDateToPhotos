@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AddDateToPhotos</string>
+    <string name="app_subtitle">Дата съёмки из EXIF — в имени файла</string>
+
+    <string name="mode_manual">Вручную</string>
+    <string name="mode_auto">Авто</string>
+
+    <string name="theme_title">Тема оформления</string>
+    <string name="theme_system">Как в системе</string>
+    <string name="theme_light">Светлая</string>
+    <string name="theme_dark">Тёмная</string>
+
+    <string name="folder_label">Папка с фото</string>
+    <string name="folder_not_selected">Не выбрана — нажми, чтобы выбрать</string>
+    <string name="folder_selected_toast">Папка выбрана</string>
+    <string name="folder_pick_first">Сначала выбери папку с фото</string>
+
+    <string name="format_label">Формат даты</string>
+    <string name="format_preview">Пример: %1$s</string>
+
+    <string name="btn_rename_now">Переименовать сейчас</string>
+    <string name="btn_stop">Остановить</string>
+    <string name="btn_auto_start">Запустить автосервис</string>
+    <string name="btn_auto_stop">Остановить автосервис</string>
+
+    <string name="status_ready">Готов к работе</string>
+    <string name="status_ready_hint">Нажми «Переименовать сейчас» для разового переименования</string>
+    <string name="status_renaming">Переименование…</string>
+    <string name="status_renaming_hint">Читаем EXIF и добавляем дату к именам файлов</string>
+    <string name="status_stopped">Остановлено</string>
+    <string name="status_stopped_hint">Нажми «Переименовать сейчас», чтобы запустить снова</string>
+    <string name="status_auto_active">Авто-режим активен</string>
+    <string name="status_auto_active_hint">Проверка каждые 15 минут · задержка 8 секунд после съёмки</string>
+    <string name="status_auto_stopped">Авто-режим остановлен</string>
+    <string name="status_auto_stopped_hint">Нажми «Запустить автосервис», чтобы включить фоновую проверку</string>
+    <string name="status_no_folder">Выбери папку с фото</string>
+    <string name="status_no_folder_hint">Без доступа к папке переименование невозможно</string>
+    <string name="status_no_permission">Нет доступа к фото и видео</string>
+    <string name="status_no_permission_hint">Настройки → Приложения → AddDateToPhotos → Разрешения</string>
+    <string name="status_error">Ошибка</string>
+    <string name="status_no_files">Файлы DSC_… не найдены</string>
+    <string name="status_no_files_hint">Проверь, что файлы называются DSC_… и лежат в выбранной папке</string>
+    <string name="status_result">Найдено: %1$d · Переименовано: %2$d</string>
+    <string name="status_skipped">Пропущено (дата уже есть): %1$d</string>
+    <string name="status_no_exif">Без EXIF: %1$d</string>
+    <string name="status_failed">Ошибок: %1$d</string>
+    <string name="status_tree_revoked">Доступ к папке отозван — выбери папку заново</string>
+
+    <string-array name="date_formats">
+        <item>yyyyMMdd_HHmmss</item>
+        <item>yyyy-MM-dd_HH-mm-ss</item>
+        <item>ddMMyyyy_HHmmss</item>
+        <item>dd-MM-yyyy_HH-mm-ss</item>
+        <item>MMddyyyy_HHmmss</item>
+        <item>MM-dd-yyyy_HH-mm-ss</item>
+        <item>yyyyMMdd</item>
+        <item>ddMMyyyy</item>
+        <item>MMddyyyy</item>
+        <item>yyyy-MM-dd</item>
+        <item>dd.MM.yyyy</item>
+    </string-array>
+
+    <string-array name="date_format_patterns">
+        <item>yyyyMMdd_HHmmss</item>
+        <item>yyyy-MM-dd_HH-mm-ss</item>
+        <item>ddMMyyyy_HHmmss</item>
+        <item>dd-MM-yyyy_HH-mm-ss</item>
+        <item>MMddyyyy_HHmmss</item>
+        <item>MM-dd-yyyy_HH-mm-ss</item>
+        <item>yyyyMMdd</item>
+        <item>ddMMyyyy</item>
+        <item>MMddyyyy</item>
+        <item>yyyy-MM-dd</item>
+        <item>dd.MM.yyyy</item>
+    </string-array>
+</resources>
