@@ -4,6 +4,16 @@ Android app that adds the EXIF capture date to photo and video filenames — man
 
 Material 3 UI with light and dark themes (follows the system or can be set manually via the theme button in the header). An interactive UI mockup is available in [`ui-preview.html`](ui-preview.html).
 
+## Screenshots
+
+| Auto mode — Dark | Theme selector — Dark |
+|------------------|-----------------------|
+| ![Auto Dark](screenshots/01-auto-dark.png) | ![Theme Selector](screenshots/02-theme-selector.png) |
+
+| Manual mode — Light | Manual mode — Light |
+|---------------------|---------------------|
+| ![Manual Light 1](screenshots/03-manual-light.png) | ![Manual Light 2](screenshots/04-manual-light.png) |
+
 ## Who is this for?
 
 If your Sony Xperia saves photos as `DSC_0001.jpg`, `DSC_0002.jpg`… — this app is for you.
