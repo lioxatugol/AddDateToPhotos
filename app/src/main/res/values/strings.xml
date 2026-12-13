@@ -1,51 +1,51 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">AddDateToPhotos</string>
-    <string name="app_subtitle">Дата съёмки из EXIF — в имени файла</string>
+    <string name="app_subtitle">EXIF capture date — in the filename</string>
 
-    <string name="mode_manual">Вручную</string>
-    <string name="mode_auto">Авто</string>
+    <string name="mode_manual">Manual</string>
+    <string name="mode_auto">Auto</string>
 
-    <string name="theme_title">Тема оформления</string>
-    <string name="theme_system">Как в системе</string>
-    <string name="theme_light">Светлая</string>
-    <string name="theme_dark">Тёмная</string>
+    <string name="theme_title">Theme</string>
+    <string name="theme_system">System default</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
 
-    <string name="folder_label">Папка с фото</string>
-    <string name="folder_not_selected">Не выбрана — нажми, чтобы выбрать</string>
-    <string name="folder_selected_toast">Папка выбрана</string>
-    <string name="folder_pick_first">Сначала выбери папку с фото</string>
+    <string name="folder_label">Photo folder</string>
+    <string name="folder_not_selected">Not selected — tap to choose</string>
+    <string name="folder_selected_toast">Folder selected</string>
+    <string name="folder_pick_first">Select a photo folder first</string>
 
-    <string name="format_label">Формат даты</string>
-    <string name="format_preview">Пример: %1$s</string>
+    <string name="format_label">Date format</string>
+    <string name="format_preview">Preview: %1$s</string>
 
-    <string name="btn_rename_now">Переименовать сейчас</string>
-    <string name="btn_stop">Остановить</string>
-    <string name="btn_auto_start">Запустить автосервис</string>
-    <string name="btn_auto_stop">Остановить автосервис</string>
+    <string name="btn_rename_now">Rename now</string>
+    <string name="btn_stop">Stop</string>
+    <string name="btn_auto_start">Start auto service</string>
+    <string name="btn_auto_stop">Stop auto service</string>
 
-    <string name="status_ready">Готов к работе</string>
-    <string name="status_ready_hint">Нажми «Переименовать сейчас» для разового переименования</string>
-    <string name="status_renaming">Переименование…</string>
-    <string name="status_renaming_hint">Читаем EXIF и добавляем дату к именам файлов</string>
-    <string name="status_stopped">Остановлено</string>
-    <string name="status_stopped_hint">Нажми «Переименовать сейчас», чтобы запустить снова</string>
-    <string name="status_auto_active">Авто-режим активен</string>
-    <string name="status_auto_active_hint">Проверка каждые 15 минут · задержка 8 секунд после съёмки</string>
-    <string name="status_auto_stopped">Авто-режим остановлен</string>
-    <string name="status_auto_stopped_hint">Нажми «Запустить автосервис», чтобы включить фоновую проверку</string>
-    <string name="status_no_folder">Выбери папку с фото</string>
-    <string name="status_no_folder_hint">Без доступа к папке переименование невозможно</string>
-    <string name="status_no_permission">Нет доступа к фото и видео</string>
-    <string name="status_no_permission_hint">Настройки → Приложения → AddDateToPhotos → Разрешения</string>
-    <string name="status_error">Ошибка</string>
-    <string name="status_no_files">Файлы DSC_… не найдены</string>
-    <string name="status_no_files_hint">Проверь, что файлы называются DSC_… и лежат в выбранной папке</string>
-    <string name="status_result">Найдено: %1$d · Переименовано: %2$d</string>
-    <string name="status_skipped">Пропущено (дата уже есть): %1$d</string>
-    <string name="status_no_exif">Без EXIF: %1$d</string>
-    <string name="status_failed">Ошибок: %1$d</string>
-    <string name="status_tree_revoked">Доступ к папке отозван — выбери папку заново</string>
+    <string name="status_ready">Ready</string>
+    <string name="status_ready_hint">Tap "Rename now" for one-time rename</string>
+    <string name="status_renaming">Renaming…</string>
+    <string name="status_renaming_hint">Reading EXIF and adding date to filenames</string>
+    <string name="status_stopped">Stopped</string>
+    <string name="status_stopped_hint">Tap "Rename now" to run again</string>
+    <string name="status_auto_active">Auto mode active</string>
+    <string name="status_auto_active_hint">Check every 15 min · 8 sec delay after capture</string>
+    <string name="status_auto_stopped">Auto mode stopped</string>
+    <string name="status_auto_stopped_hint">Tap "Start auto service" to enable background check</string>
+    <string name="status_no_folder">Select a photo folder</string>
+    <string name="status_no_folder_hint">Without folder access renaming is impossible</string>
+    <string name="status_no_permission">No access to photos and videos</string>
+    <string name="status_no_permission_hint">Settings → Apps → AddDateToPhotos → Permissions</string>
+    <string name="status_error">Error</string>
+    <string name="status_no_files">No DSC_… files found</string>
+    <string name="status_no_files_hint">Check that files are named DSC_… and are in the selected folder</string>
+    <string name="status_result">Found: %1$d · Renamed: %2$d</string>
+    <string name="status_skipped">Skipped (date already present): %1$d</string>
+    <string name="status_no_exif">No EXIF: %1$d</string>
+    <string name="status_failed">Failed: %1$d</string>
+    <string name="status_tree_revoked">Folder access revoked — select folder again</string>
 
     <string-array name="date_formats">
         <item>yyyyMMdd_HHmmss</item>
