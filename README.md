@@ -4,6 +4,25 @@ Android app that adds the EXIF capture date to photo and video filenames — man
 
 Material 3 UI with light and dark themes (follows the system or can be set manually via the theme button in the header). An interactive UI mockup is available in [`ui-preview.html`](ui-preview.html).
 
+## Who is this for?
+
+If your phone saves photos as `DSC_0001.jpg`, `DSC_0002.jpg`… or `IMG_20261213_154512.jpg` without a readable date in the filename — this app is for you.
+
+**The problem:** Many cameras (especially Sony Xperia, some Samsung, Motorola, OnePlus, and older Pixels) name files with a simple counter (`DSC_0001`, `DSC_0002`…) or a timestamp that resets after formatting the SD card. When you copy photos to a PC, Google Photos, or a NAS, they sort alphabetically — `DSC_100.jpg` ends up before `DSC_2.jpg`. The actual capture date lives only in EXIF metadata, invisible to file managers.
+
+**What this app does:** Reads `DateTimeOriginal` from EXIF (JPEG/HEIC) or `MediaMetadataRetriever` (MP4/MOV) and prepends it to the filename: `20261213_154512_DSC_0001.jpg`. Now files sort correctly everywhere — Windows Explorer, macOS Finder, Linux `ls`, Synology, Google Photos, you name it.
+
+**Models known to benefit:**
+- **Sony Xperia** (all recent: 1 IV, 1 V, 1 VI, 10 IV, 10 V, 10 VI…) — `DSC_####.jpg` / `DCIM/100ANDRO`
+- **Samsung Galaxy** (some models/regions) — `YYYYMMDD_HHMMSS.jpg` but counter resets on SD format
+- **Motorola / OnePlus / Nothing Phone** — counter-based naming on certain firmware
+- **Older Google Pixel** (pre-Pixel 6) — `IMG_YYYYMMDD_HHMMSS.jpg` but gaps after SD swap
+- Any phone where you format the SD card and the counter restarts at 0001
+
+**Two modes, your choice:**
+- **Manual** — open app, tap *Rename now*, done. No background service, no battery drain, no permanent permissions beyond the one-time folder pick.
+- **Auto** — WorkManager checks every 15 minutes (with an 8-second settle delay after a file appears) and renames new shots silently. Enable *only if* you want it hands-free and don't mind disabling battery optimization for the app.
+
 ## Features
 
 - **Two modes**
@@ -99,3 +118,7 @@ app/src/main/
 ## License
 
 [MIT](LICENSE)
+
+## Privacy
+
+AddDateToPhotos works entirely offline. It does not collect, transmit, or store any personal data, photos, or metadata outside your device. No analytics, no crash reporting, no network permission in the manifest. The only permission it requests is access to your chosen photo folder (via the system picker), and only to rename files in place.
