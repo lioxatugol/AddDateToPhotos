@@ -9,17 +9,17 @@ Material 3 UI with light and dark themes (follows the system or can be set manua
 <table>
 <tr>
 <td align="center"><b>Auto — Dark</b></td>
+<td align="center"><b>Manual — Dark</b></td>
 <td align="center"><b>Theme selector</b></td>
 <td align="center"><b>Manual — Light</b></td>
-<td align="center"><b>Manual — Light</b></td>
-<td align="center"><b>Manual — Light</b></td>
+<td align="center"><b>Auto — Light</b></td>
 </tr>
 <tr>
 <td><img src="screenshots/01-auto-dark.png" width="200"></td>
+<td><i>Not captured yet</i></td>
 <td><img src="screenshots/02-theme-selector.png" width="200"></td>
 <td><img src="screenshots/03-manual-light.png" width="200"></td>
-<td><img src="screenshots/04-manual-light.png" width="200"></td>
-<td><img src="screenshots/05-manual-light.png" width="200"></td>
+<td><img src="screenshots/06-auto-light.png" width="200"></td>
 </tr>
 </table>
 
