@@ -24,10 +24,10 @@ android {
             val keyAlias = System.getenv("KEY_ALIAS")
             val keyPassword = System.getenv("KEY_PASSWORD")
             if (storeFile != null && storePassword != null && keyAlias != null && keyPassword != null) {
-                storeFile = file(storeFile)
-                storePassword = storePassword
-                keyAlias = keyAlias
-                keyPassword = keyPassword
+                this.storeFile = file(storeFile)
+                this.storePassword = storePassword
+                this.keyAlias = keyAlias
+                this.keyPassword = keyPassword
             }
         }
     }
