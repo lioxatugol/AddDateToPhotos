@@ -6,9 +6,9 @@ Material 3 UI with light and dark themes (follows the system or can be set manua
 
 ## Screenshots
 
-<img src="screenshots/01-auto-dark.png" width="200" alt="Auto — Dark"> <img src="screenshots/07-manual-dark.png" width="200" alt="Manual — Dark"> <img src="screenshots/02-theme-selector.png" width="200" alt="Theme selector"> <img src="screenshots/03-manual-light.png" width="200" alt="Manual — Light"> <img src="screenshots/06-auto-light.png" width="200" alt="Auto — Light">
+<img src="screenshots/01-auto-dark.png" width="200" alt="Auto — Dark"> <img src="screenshots/07-manual-dark.png" width="200" alt="Manual — Dark"> <img src="screenshots/03-manual-light.png" width="200" alt="Manual — Light"> <img src="screenshots/06-auto-light.png" width="200" alt="Auto — Light">
 
-<br><sub>Auto — Dark</sub> <sub>Manual — Dark</sub> <sub>Theme selector</sub> <sub>Manual — Light</sub> <sub>Auto — Light</sub>
+<br><sub>Auto — Dark</sub> <sub>Manual — Dark</sub> <sub>Manual — Light</sub> <sub>Auto — Light</sub>
 
 ## Who is this for?
 
