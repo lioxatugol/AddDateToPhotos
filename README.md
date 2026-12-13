@@ -6,18 +6,11 @@ Material 3 UI with light and dark themes (follows the system or can be set manua
 
 ## Who is this for?
 
-If your phone saves photos as `DSC_0001.jpg`, `DSC_0002.jpg`… or `IMG_20261213_154512.jpg` without a readable date in the filename — this app is for you.
+If your Sony Xperia saves photos as `DSC_0001.jpg`, `DSC_0002.jpg`… — this app is for you.
 
-**The problem:** Many cameras (especially Sony Xperia, some Samsung, Motorola, OnePlus, and older Pixels) name files with a simple counter (`DSC_0001`, `DSC_0002`…) or a timestamp that resets after formatting the SD card. When you copy photos to a PC, Google Photos, or a NAS, they sort alphabetically — `DSC_100.jpg` ends up before `DSC_2.jpg`. The actual capture date lives only in EXIF metadata, invisible to file managers.
+**The problem:** Sony Xperia cameras (all recent models: 1 IV, 1 V, 1 VI, 10 IV, 10 V, 10 VI…) name files with a simple counter (`DSC_0001`, `DSC_0002`…) stored in `DCIM/100ANDRO` or `DCIM/Camera`. When you copy photos to a PC, Google Photos, or a NAS, they sort alphabetically — `DSC_100.jpg` ends up before `DSC_2.jpg`. The actual capture date lives only in EXIF metadata, invisible to file managers.
 
 **What this app does:** Reads `DateTimeOriginal` from EXIF (JPEG/HEIC) or `MediaMetadataRetriever` (MP4/MOV) and prepends it to the filename: `20261213_154512_DSC_0001.jpg`. Now files sort correctly everywhere — Windows Explorer, macOS Finder, Linux `ls`, Synology, Google Photos, you name it.
-
-**Models known to benefit:**
-- **Sony Xperia** (all recent: 1 IV, 1 V, 1 VI, 10 IV, 10 V, 10 VI…) — `DSC_####.jpg` / `DCIM/100ANDRO`
-- **Samsung Galaxy** (some models/regions) — `YYYYMMDD_HHMMSS.jpg` but counter resets on SD format
-- **Motorola / OnePlus / Nothing Phone** — counter-based naming on certain firmware
-- **Older Google Pixel** (pre-Pixel 6) — `IMG_YYYYMMDD_HHMMSS.jpg` but gaps after SD swap
-- Any phone where you format the SD card and the counter restarts at 0001
 
 **Two modes, your choice:**
 - **Manual** — open app, tap *Rename now*, done. No background service, no battery drain, no permanent permissions beyond the one-time folder pick.
