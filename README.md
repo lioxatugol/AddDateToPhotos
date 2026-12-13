@@ -6,22 +6,9 @@ Material 3 UI with light and dark themes (follows the system or can be set manua
 
 ## Screenshots
 
-<table style="table-layout: fixed; width: 1000px;">
-<tr>
-<td align="center" width="200"><b>Auto — Dark</b></td>
-<td align="center" width="200"><b>Manual — Dark</b></td>
-<td align="center" width="200"><b>Theme selector</b></td>
-<td align="center" width="200"><b>Manual — Light</b></td>
-<td align="center" width="200"><b>Auto — Light</b></td>
-</tr>
-<tr>
-<td><img src="screenshots/01-auto-dark.png" width="200" style="width: 200px; height: auto;"></td>
-<td><img src="screenshots/07-manual-dark.png" width="200" style="width: 200px; height: auto;"></td>
-<td><img src="screenshots/02-theme-selector.png" width="200" style="width: 200px; height: auto;"></td>
-<td><img src="screenshots/03-manual-light.png" width="200" style="width: 200px; height: auto;"></td>
-<td><img src="screenshots/06-auto-light.png" width="200" style="width: 200px; height: auto;"></td>
-</tr>
-</table>
+<img src="screenshots/01-auto-dark.png" width="200" alt="Auto — Dark"> <img src="screenshots/07-manual-dark.png" width="200" alt="Manual — Dark"> <img src="screenshots/02-theme-selector.png" width="200" alt="Theme selector"> <img src="screenshots/03-manual-light.png" width="200" alt="Manual — Light"> <img src="screenshots/06-auto-light.png" width="200" alt="Auto — Light">
+
+<br><sub>Auto — Dark</sub> <sub>Manual — Dark</sub> <sub>Theme selector</sub> <sub>Manual — Light</sub> <sub>Auto — Light</sub>
 
 ## Who is this for?
 
